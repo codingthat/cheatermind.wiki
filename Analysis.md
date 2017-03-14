@@ -1,7 +1,7 @@
 # current status / questions
 
 1. Why does Figure 1 B in Knuth's paper give 2344 instead of 1344, when 1344 is "the first ... test pattern in numeric order" that "minimizes the maximum number of remaining possibilities", i.e. having 44 possibilities in the worst-case scenario, just like 2344?
-2. Why does this give a more efficient ending than 2344 does?
+2. Is 1123 just as good as 1122, after all?
 
 # analysis
 
@@ -241,7 +241,7 @@ For 4 slots and 6 colours, the min moves needed are 5, using starting code(s):
  [[0,0,1,1],[0,0,1,2]]
 ```
 
-On the surface, it's a bit closer, though: Knuth's declaration of 1234 being impossible to guarantee a 5-move win now holds up.  I guess it remains to be seen whether 1123 is as good as 1122.
+On the surface, it's a bit closer, though: Knuth's declaration of 1234 being impossible to guarantee a 5-move win now holds up; and my algorithm now gives the proper result of 5 for 1122.  I guess it remains to be seen whether 1123 is as good as 1122.
 
 ### Back to Figure 1B
 
