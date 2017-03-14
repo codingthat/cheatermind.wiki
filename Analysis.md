@@ -59,7 +59,8 @@ $ node extras/analysis.js
 3 [ 1, 5, 0, 1 ] [ 0, 1, 3 ] 8
 4 [ 5, 3, 3, 2 ] [ 1, 1, 2 ] 1
 5 [ 3, 0, 3, 0 ] [ 4, 0, 0 ] 1
-For 4 slots and 6 colours, the min moves needed are 5, using starting code(s): [[0,0,1,1],[0,0,1,2],[0,1,2,3]]
+For 4 slots and 6 colours, the min moves needed are 5, using starting code(s):
+[[0,0,1,1],[0,0,1,2],[0,1,2,3]]
 ```
 
 If the grading algorithm is flawed, then the above output does not represent the best-played worst case scenario for each starting move.
@@ -198,6 +199,49 @@ I hadn't caught on earlier, but this is exactly what Knuth meant here:
 ![Excerpt from the paper](https://cloud.githubusercontent.com/assets/16719964/23890350/bf855a24-0891-11e7-86d3-708bdeddf6bf.png)
 
 You can see, from the second-last line, that the last line is what I had been considering illogical--and Knuth rightly considers to be brilliant.  3526 is given a grade of BWW, meaning at least three of those numbers must be in the final code.  1462 only shares the 2 and the 6, so 1462 can't possibly be the final code, and yet, it's the best guess in this case, because it eliminates more possibilities than any of the actual final code candidates could.
+
+#### Updated output
+
+OK, so if we check every possibility when looking for our best guess, not just ones that could be the answer, we get a different analysis.  It's still not the same as Knuth's conclusion, though:
+
+```
+1 [ 0, 0, 0, 0 ] [ 0, 0, 4 ] 625
+2 [ 1, 1, 2, 2 ] [ 1, 1, 2 ] 120
+3 [ 1, 1, 1, 3 ] [ 0, 0, 4 ] 20
+4 [ 2, 4, 2, 4 ] [ 3, 0, 1 ] 3
+5 [ 0, 0, 0, 5 ] [ 1, 0, 3 ] 1
+6 [ 2, 4, 2, 5 ] [ 4, 0, 0 ] 1
+
+1 [ 0, 0, 0, 1 ] [ 1, 0, 3 ] 317
+2 [ 0, 2, 3, 2 ] [ 0, 1, 3 ] 55
+3 [ 2, 4, 5, 0 ] [ 1, 0, 3 ] 8
+4 [ 0, 1, 5, 5 ] [ 1, 1, 2 ] 2
+5 [ 0, 0, 1, 1 ] [ 1, 0, 3 ] 1
+6 [ 3, 3, 5, 1 ] [ 4, 0, 0 ] 1
+
+1 [ 0, 0, 1, 1 ] [ 1, 0, 3 ] 256
+2 [ 0, 2, 3, 3 ] [ 0, 1, 3 ] 44
+3 [ 0, 4, 1, 4 ] [ 2, 0, 2 ] 7
+4 [ 3, 4, 0, 5 ] [ 3, 0, 1 ] 1
+5 [ 3, 4, 1, 5 ] [ 4, 0, 0 ] 1
+
+1 [ 0, 0, 1, 2 ] [ 0, 1, 3 ] 276
+2 [ 0, 3, 3, 4 ] [ 0, 1, 3 ] 51
+3 [ 4, 1, 5, 1 ] [ 1, 1, 2 ] 6
+4 [ 2, 2, 4, 4 ] [ 0, 0, 4 ] 1
+5 [ 1, 5, 5, 3 ] [ 4, 0, 0 ] 1
+
+1 [ 0, 1, 2, 3 ] [ 0, 2, 2 ] 312
+2 [ 1, 4, 3, 4 ] [ 1, 0, 3 ] 54
+3 [ 1, 0, 4, 5 ] [ 2, 0, 2 ] 8
+4 [ 0, 0, 0, 1 ] [ 1, 0, 3 ] 2
+5 [ 0, 0, 3, 3 ] [ 2, 0, 2 ] 1
+6 [ 5, 0, 3, 5 ] [ 4, 0, 0 ] 1
+For 4 slots and 6 colours, the min moves needed are 5, using starting code(s):
+ [[0,0,1,1],[0,0,1,2]]
+```
+
+On the surface, it's a bit closer, though: Knuth's declaration of 1234 being impossible to guarantee a 5-move win now holds up.  I guess it remains to be seen whether 1123 is as good as 1122.
 
 ### Back to Figure 1B
 
