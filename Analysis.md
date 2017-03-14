@@ -68,10 +68,12 @@ So, how is our grader deciding these at each stage?  Maybe there are some ties h
 
 First, let's confirm Knuth's results *at each step* for 1122 by comparing with Figure 1 in his paper.  His first guess has 3 ways to narrow to 256 possibilities (B, C, or F).  Our algorithm chose to grade [ 0, 0, 4 ], i.e., every colour is wrong, corresponding to C.  The best guess corresponds there.  Then [1, 1, 2] is the correct grade, giving the highest number, 46.  The best guess again corresponds.  At that point, Knuth gives 4 ways to narrow down to 6 possibilities:
 
+```
 [ 0, 1, 3 ]
 [ 0, 0, 4 ]
 [ 1, 1, 2 ]
 [ 1, 0, 3 ]
+```
 
 Our algorithm grades [ 0, 1, 3 ]--the first on the list, even though at the first grading tiebreaker, the second was taken.  But the best guess still corresponds at this point, and the next step is the win as Knuth predicts.
 
@@ -129,6 +131,8 @@ And with B we get:
 ```
 
 Hmm, something's wrong, that took 6 moves.  Let's compare with Knuth's paper again.  First line is OK, but then Knuth says the next guess should be 2344, meaning [1,2,3,3] above, but instead we find [0, 2, 3, 3].  Both guesses end up with a worst case grade narrowing to 44 possibilities, so they should be considered a tie, and subject to the guess order convention from the paper, which is that the numerically lowest guess is used.  It would seem that Knuth is somehow not following his own stated convention, and yet by doing so, is arriving at a better guess to use.
+
+### A tangent, discovering a flaw in my guessing logic
 
 We now take a moment for an interesting tangent.  Knuth's next guess isn't among our ties:
 
@@ -189,4 +193,12 @@ Why not?  Because of the assumptions of my guessing algorithm.  The code [0,0,1,
 
 So, **the guessing algorithm has an interesting logical flaw**: apparently, you sometimes have to guess something that you *already know cannot possibly be the right answer*, because somehow this can more efficiently reduce the remaining number of moves.
 
-**However**, it's still true that both Knuth's next move and the one from my algorithm assume 44 possibilities left in the worst case scenario...so why does it appear that Knuth isn't following his own ordering convention at this point?
+I hadn't caught on earlier, but this is exactly what Knuth meant here:
+
+![Excerpt from the paper](https://cloud.githubusercontent.com/assets/16719964/23890350/bf855a24-0891-11e7-86d3-708bdeddf6bf.png)
+
+You can see, from the second-last line, that the last line is what I had been considering illogical--and Knuth rightly considers to be brilliant.  3526 is given a grade of BWW, meaning at least three of those numbers must be in the final code.  1462 only shares the 2 and the 6, so 1462 can't possibly be the final code, and yet, it's the best guess in this case, because it eliminates more possibilities than any of the actual final code candidates could.
+
+### Back to Figure 1B
+
+Be that as it may, it's still true that both Knuth's next move and the one from my algorithm assume 44 possibilities left in the worst case scenario...so why does it appear that Knuth isn't following his own ordering convention at this point?
