@@ -1,6 +1,6 @@
 # current status / questions
 
-1. Why does Figure 1 B in Knuth's paper give 2344 instead of 1344, when 1344 is "the first ... test pattern in numeric order" that "minimizes the maximum number of remaining possibilities", i.e. having 44 possibilities in the worst-case scenario, just like 2344? -- apparently the paper was updated and added to in [Knuth's book, Selected Papers on Fun and Games](http://www-cs-faculty.stanford.edu/~uno/fg.html), but I don't have access to it yet.
+1. Why does my algorithm differ from Knuth's on analysis of the game starting with 1122?  (We agree that 1344 is next, narrowing to 256 possibilities, but then Knuth gives 3526 vs my algorithm giving 1525, even though they both end up having a worst case of 44 possibilities.)  I suspect it's because I don't follow the rule of his, saying, "If this minimum can be achieved by a 'valid' pattern (a pattern that makes 'four black hits' possible), a valid one should be used."  But then again, this seems to be avoided in the preceding paragraph about the brilliant stroke.
 
 # analysis
 
