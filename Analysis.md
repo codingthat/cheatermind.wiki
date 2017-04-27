@@ -1,5 +1,7 @@
 # current status / questions
 
+Status: You can use `node extras/analysis.js` to run an automated analysis on as many slot/colour combinations as you want, to determine the minimum number of moves necessary to beat CheaterMind.  However, CheaterMind does not necessarily recognize certain extremely clever moves.  Furthermore, current output does not match [the results of a published paper](https://math.stackexchange.com/a/2186277/117777).
+
 1. Why does my algorithm differ from Knuth's on analysis of the game starting with 1122?  (We agree that 1344 is next, narrowing to 256 possibilities, but then Knuth gives 3526 vs my algorithm giving 1525, even though they both end up having a worst case of 44 possibilities.)  I suspect it's because I don't follow the rule of his, saying, "If this minimum can be achieved by a 'valid' pattern (a pattern that makes 'four black hits' possible), a valid one should be used."  That would make sense, since 1525 is not one of the 44 possibilities remaining after 1344 is graded W.
 
 # analysis
